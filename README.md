@@ -2,11 +2,21 @@
 
 Application source remains private. This repository contains signed APK downloads and public update metadata only.
 
-## Current release 1.10
+## Current release 1.10.1
 
-[Download version 1.10](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.10/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
+[Download version 1.10.1](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.10.1/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
 
 Update over your existing release installation without uninstalling to retain destinations, overrides and history. If Android asks for installation permission, allow it, return to the app and tap Install downloaded update again. A debug build cannot accept these release-signed updates.
+
+## Changes in version 1.10.1
+
+EastWest OTP wording compatibility defaults on under Settings > Forwarding & SIM. For exact sender EASTWEST with an unambiguous numeric code, it omits only the leading NEVER SHARE YOUR OTP. sentence from the forwarded copy. The remaining text stays complete under existing selected formats, web-link and punctuation settings. Source originals remain unchanged; keep codes private.
+
+This follows a successful manual comparison in which removing that sentence made the forward visible. The previous complete joined message had already been submitted with carrier receipts, so the responsible filtering layer remains unconfirmed. Changed segment boundaries or transient delivery differences cannot be ruled out.
+
+The switch restores original wording for future preparations. Other banks and different/embedded warnings are unaffected. The sample preview and diagnostics show when the adjustment applies, without exporting codes. Short-code mode retains priority. Existing routes, blocks, calls, expiry and remote-stop protections remain in place.
+
+Update in place without uninstalling, then request a fresh EastWest code and check the intended recipient. No old sent, delivered, uncertain or already-prepared messages are automatically resent or reformatted. Actual receipt still needs phone validation. Unit tests, debug/release lint, Android test APK compilation and release signature checks passed; no phone/emulator was connected for live tests.
 
 ## Changes in version 1.10
 
@@ -98,6 +108,7 @@ The app checks APK SHA-256, package, announced version and installed signing ide
 
 [Live update metadata](https://raw.githubusercontent.com/nGgit11/SMSForwarderPersonal-Updates/refs/heads/main/update.json)
 
+- [1.10 campaigns, brand blocks and message formats](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10)
 - [1.9 missed-call SIM evidence and duplicate fixes](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.9)
 - [1.8 capture diagnostics and message review](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.8)
 - [1.7 remote control and incoming-SIM call routing](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.7)
