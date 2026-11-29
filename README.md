@@ -2,11 +2,25 @@
 
 Application source remains private. This repository contains signed APK downloads and public update metadata only.
 
-## Current release 1.9
+## Current release 1.10
 
-[Download version 1.9](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.9/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
+[Download version 1.10](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.10/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
 
 Update over your existing release installation without uninstalling to retain destinations, overrides and history. If Android asks for installation permission, allow it, return to the app and tap Install downloaded update again. A debug build cannot accept these release-signed updates.
+
+## Changes in version 1.10
+
+- Advertising campaigns now catches clear lifestyle/treatment and seasonal marketing, including the supplied GoRocky example.
+- Settings > Blocked brands stops every message from selected original branded sender IDs, including OTPs/payments. This explicit block wins over Always forward and important senders, and cancels remaining unsent work.
+- Subscription activation/expiry/renewal and service-restoration notices receive stronger protection across providers. Payment protection remains in place.
+- EASTWEST defaults to complete joined SMS; generic security advice no longer triggers numbered OTP splitting. Explicit transport preferences and Tonik compatibility remain available.
+- Forwarding & SIM has expandable sender-specific format settings. Optional short-code and short-important-notice lists default empty, retain full source originals and support compatibility tests. Unknown/ambiguous wording stays complete.
+- Try a sample estimates SMS segments. Joined display still costs multiple segments when required; the complete reported Globe warning remains three typical GSM segments. An optional recognized short security reminder can reduce its length.
+- Blocked captures with outgoing history cannot be replayed through Filtered. Diagnostics include capture time/route metadata and format counts without message bodies or custom sender lists.
+
+The supplied missing payments, expiry notice, outage update and both EastWest parts were already submitted and had carrier delivery reports. Recipient display still requires testing; these reports do not prove filtering or visibility. SMS routing and missed-call behavior are unchanged.
+
+After updating, test one fresh EastWest OTP and a new payment/subscription notice on the intended destination. If needed, use Forwarding & SIM > Formats for selected senders to try the optional short formats. Add GoRocky in Blocked brands only if no message at all from that sender should pass. Old messages are not automatically resent.
 
 ## Changes in version 1.9
 
@@ -84,6 +98,7 @@ The app checks APK SHA-256, package, announced version and installed signing ide
 
 [Live update metadata](https://raw.githubusercontent.com/nGgit11/SMSForwarderPersonal-Updates/refs/heads/main/update.json)
 
+- [1.9 missed-call SIM evidence and duplicate fixes](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.9)
 - [1.8 capture diagnostics and message review](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.8)
 - [1.7 remote control and incoming-SIM call routing](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.7)
 - [1.6 filtering, repeated offers and missed calls](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.6)
