@@ -2,11 +2,25 @@
 
 Application source remains private. This repository contains signed APK downloads and public update metadata only.
 
-## Current release 1.10.1
+## Current release 1.11
 
-[Download version 1.10.1](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.10.1/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
+[Download version 1.11](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.11/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
 
 Update over your existing release installation without uninstalling to retain destinations, overrides and history. If Android asks for installation permission, allow it, return to the app and tap Install downloaded update again. A debug build cannot accept these release-signed updates.
+
+## Changes in version 1.11
+
+Missed-call settings now offer a daily summary for unknown callers, defaulting to 19:00 local time when call alerts are enabled. Saved Contacts continue to receive individual alerts. Contacts permission is required to distinguish them; individual alerts continue if lookup is unavailable.
+
+Custom time accepts 18:30 through 23:59 inclusive. Unknown calls captured at or after the cutoff are included in the next evening's report. AM/PM follows the call time. Each destination with calls receives only this short format: Notice: Unknown Calls - 8 times (AM), 3 times (PM). No names, numbers, Phone footer or zero-count report are included.
+
+Counts survive app restarts and retain existing call deduplication. The summary follows captured destination routes and the global Sending SIM preference at preparation. Settings shows pending counts; diagnostics includes the selected time and AM/PM totals.
+
+Enable all missed-call alerts controls both individual alerts and summaries independently of SMS forwarding. Turning it off discards pending call counts and unsent alerts. Turning only daily mode off restores individual unknown-call alerts for future calls and discards pending counts/unsent summaries. Remote STOP discards old counts too. Already submitted messages cannot be recalled.
+
+Android background controls can delay the evening job. Unprepared overdue counts wait for the next evening; a prepared but unsent report expires at midnight to avoid an old report adding another SMS on a later day. Check failed/uncertain reports in Messages & delivery before retrying. No old SMS is automatically resent.
+
+Unit tests, debug/release lint, Android test APK compilation and signed packaging passed. No device was connected for instrumentation or live scheduling tests. Update in place, keep Contacts/Phone/notification access allowed, then test a saved caller and an unsaved caller before the evening cutoff. Existing EastWest OTP compatibility remains in place.
 
 ## Changes in version 1.10.1
 
@@ -108,6 +122,7 @@ The app checks APK SHA-256, package, announced version and installed signing ide
 
 [Live update metadata](https://raw.githubusercontent.com/nGgit11/SMSForwarderPersonal-Updates/refs/heads/main/update.json)
 
+- [1.10.1 EastWest OTP wording compatibility](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10.1)
 - [1.10 campaigns, brand blocks and message formats](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10)
 - [1.9 missed-call SIM evidence and duplicate fixes](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.9)
 - [1.8 capture diagnostics and message review](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.8)
