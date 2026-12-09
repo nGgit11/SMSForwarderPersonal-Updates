@@ -2,11 +2,25 @@
 
 Application source remains private. This repository contains signed APK downloads and public update metadata only.
 
-## Current release 1.11
+## Current release 1.12
 
-[Download version 1.11](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.11/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
+[Download version 1.12](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.12/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
 
 Update over your existing release installation without uninstalling to retain destinations, overrides and history. If Android asks for installation permission, allow it, return to the app and tap Install downloaded update again. A debug build cannot accept these release-signed updates.
+
+## Changes in version 1.12
+
+Settings > Low-battery alerts adds an opt-in SMS warning to one number you choose. It uses the global Sending SIM preference at preparation; one active SIM uses its actual slot. Save the enable switch, destination and optional final-reminder setting before testing.
+
+The first warning is eligible at 15% or below while not actually charging: Notice: phone battery 15%. Charge ASAP! One final reminder defaults on and becomes eligible 24 hours after the first send attempt if still low and not charging: Final reminder: phone battery 10%. Charge ASAP! Both use the current percentage and fit one SMS segment. There is no third warning in the episode. Observed recovery above 30% resets the limit.
+
+Battery readings reuse existing background queue work, normally scheduled every 15 minutes. No continuous service or extra permission is added. A connected charger does not suppress an alert if Android reports that the battery is not actually charging. Android power controls can delay checks, and a phone that has powered off cannot send a reminder.
+
+Check battery now shows the real percentage, charging state and preview without sending SMS or changing the warning limit. Settings/diagnostics show the last check and submitted count; exported reports omit the destination.
+
+Limits survive restarts and log clearing. Pending warnings recheck battery, settings and destination before sending. Turning the feature off or changing its destination cancels unsent warnings and starts a fresh limit; disabling only the final reminder keeps the first warning eligible. Global stop and remote STOP prevent sending. Unknown outcomes cannot be manually replayed. Delivery reports still do not prove recipient visibility.
+
+Unit tests, debug/release lint, test APK compilation, signed packaging and signing-identity verification passed. No device was connected for instrumentation or live battery/SMS tests. Update in place, enable the feature, save one preferred number, and start with Check battery now.
 
 ## Changes in version 1.11
 
@@ -122,6 +136,7 @@ The app checks APK SHA-256, package, announced version and installed signing ide
 
 [Live update metadata](https://raw.githubusercontent.com/nGgit11/SMSForwarderPersonal-Updates/refs/heads/main/update.json)
 
+- [1.11 daily unknown-call summaries](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.11)
 - [1.10.1 EastWest OTP wording compatibility](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10.1)
 - [1.10 campaigns, brand blocks and message formats](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10)
 - [1.9 missed-call SIM evidence and duplicate fixes](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.9)
