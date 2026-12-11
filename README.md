@@ -2,11 +2,23 @@
 
 Application source remains private. This repository contains signed APK downloads and public update metadata only.
 
-## Current release 1.12
+## Current release 1.13
 
-[Download version 1.12](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.12/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
+[Download version 1.13](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.13/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
 
 Update over your existing release installation without uninstalling to retain destinations, overrides and history. If Android asks for installation permission, allow it, return to the app and tap Install downloaded update again. A debug build cannot accept these release-signed updates.
+
+## Changes in version 1.13
+
+Recognized branded authentication messages now default to a short copy such as OTP: 123456 (SSS OTP). The code retains leading zeroes and case; the short sender label removes dotted/link-shaped punctuation. Boilerplate, links and extra footers are omitted. Originals remain on the source phone. Settings > Forwarding & SIM lets you disable Short OTP texts from branded senders or enable the separate all-senders option.
+
+Shortening requires one unambiguous supported code. Ambiguous messages keep the complete fallback format. Existing sender-specific compatibility, filtering, blocks, routing, remote STOP, expiry and uncertain-send protections remain in place.
+
+Authentication work is prepared and dispatched before routine queued messages, including authentication beyond the normal batch limit. New authentication arrivals can defer remaining routine sends; an SMS already submitted cannot be interrupted. Old prepared or submitted messages are not automatically reformatted or resent.
+
+The SSS manual comparison suggests content-sensitive filtering after submission, but does not identify the responsible operator or receiving layer. Carrier receipts still do not prove recipient display. The minimal format reduces possible trigger text and fits one SMS segment; actual receipt needs a fresh phone test.
+
+Unit tests, debug/release lint, Android test APK compilation, signed packaging and signing-identity verification passed. No device was connected for instrumentation or live SMS testing. Update in place and request a fresh SSS code, then check the intended recipient.
 
 ## Changes in version 1.12
 
@@ -136,6 +148,7 @@ The app checks APK SHA-256, package, announced version and installed signing ide
 
 [Live update metadata](https://raw.githubusercontent.com/nGgit11/SMSForwarderPersonal-Updates/refs/heads/main/update.json)
 
+- [1.12 low-battery alerts](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.12)
 - [1.11 daily unknown-call summaries](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.11)
 - [1.10.1 EastWest OTP wording compatibility](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10.1)
 - [1.10 campaigns, brand blocks and message formats](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/tag/v1.10)
