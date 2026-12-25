@@ -2,11 +2,19 @@
 
 Application source remains private. This repository contains signed APK downloads and public update metadata only.
 
-## Current release 1.14
+## Current release 1.15
 
-[Download version 1.14](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.14/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
+[Download version 1.15](https://github.com/nGgit11/SMSForwarderPersonal-Updates/releases/download/v1.15/app-release.apk), or open the installed app's **Settings > App updates > Check for updates**. On older versions, Check for updates is directly in Settings.
 
 Update over your existing release installation without uninstalling to retain destinations, overrides and history. If Android asks for installation permission, allow it, return to the app and tap Install downloaded update again. A debug build cannot accept these release-signed updates.
+
+## Changes in version 1.15
+
+Version 1.15 (19) fixes a Salmon sign-in code that Important only previously skipped. The app now recognizes common login and sign-in labels, including spaced and hyphenated forms. Recognized branded codes use the existing short OTP format and send priority.
+
+Important only also recognizes more sign-in failures, device changes, card charges and reversals, and account debits. The original wording remains available on the source phone.
+
+Update in place to keep your settings. Request a fresh Salmon code to check delivery on your receiving phone.
 
 ## Changes in version 1.14
 
